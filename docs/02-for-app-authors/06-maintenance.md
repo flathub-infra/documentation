@@ -449,6 +449,10 @@ so that the actual stable installation remains unaffected.
 Test builds can also be manually started by commenting `bot, build` in
 the pull request.
 
+If a build fails, the bot may post an automated diagnosis of the build
+log. See [Disabling LLM build diagnosis](#disabling-llm-build-diagnosis)
+to turn it off.
+
 ## Permission review on pull requests
 
 Flathub assesses the permissions of the built pull request candidate.
@@ -593,6 +597,21 @@ will cause it to remain stuck on that version indefinitely. Please
 [open an issue](https://github.com/flathub/flathub/issues/new) and
 ask for removal of that architecture.
 :::
+
+### Disabling LLM build diagnosis
+
+When a build fails, a language model analyses the build log and the bot
+posts its diagnosis on the pull request or the build failure issue. To
+turn this off, add:
+
+```json title="flathub.json"
+{
+  "disable-llm-diagnosis": true
+}
+```
+
+The build logs are then not sent to the language model. The setting is
+read from the commit being built, so it applies per branch.
 
 ## End of life
 
