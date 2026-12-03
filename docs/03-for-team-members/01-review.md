@@ -121,3 +121,20 @@ Reviewers can merge their own shared-modules pull requests.
 /merge head=<sha>
 /merge method=squash head=<sha>
 ```
+
+## Set default branch
+
+Members of `@flathub/reviewers` and `@flathub/admins` can use
+`/set-default-branch` on issues and pull requests in `flathub/flathub` to
+change the default branch of an app repository:
+
+```text
+/set-default-branch repo=<app id> branch=<branch>
+```
+
+The repository must exist and must not be archived. The branch must exist
+and contain a manifest for the given app ID.
+
+```text
+/set-default-branch repo=org.example.App branch=beta
+```
