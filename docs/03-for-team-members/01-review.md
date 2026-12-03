@@ -122,6 +122,40 @@ Reviewers can merge their own shared-modules pull requests.
 /merge method=squash head=<sha>
 ```
 
+## Invite collaborators
+
+Members of `@flathub/reviewers` and `@flathub/admins` can use `/invite` on
+issues and pull requests in `flathub/flathub` to give users push access to an
+existing app repository:
+
+```text
+/invite repo=<app id> @user [@user ...]
+```
+
+The repository must exist, must not be archived, and must contain a manifest
+for the given app ID. You cannot invite yourself; another reviewer must run
+the command.
+
+```text
+/invite repo=org.example.App @foo @baz
+```
+
+## Unarchive repositories
+
+Members of `@flathub/reviewers` and `@flathub/admins` can use `/unarchive` on
+issues and pull requests in `flathub/flathub` to unarchive an app repository:
+
+```text
+/unarchive repo=<app id>
+```
+
+The repository must be archived and must contain a manifest for the given
+app ID.
+
+```text
+/unarchive repo=org.example.App
+```
+
 ## Set default branch
 
 Members of `@flathub/reviewers` and `@flathub/admins` can use
