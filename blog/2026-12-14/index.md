@@ -5,19 +5,19 @@ authors:
   - razze
 ---
 
+We've changed how [Flatpak External Data Checker](https://github.com/flathub-infra/flatpak-external-data-checker)
+reports updates on Flathub. For each source, the pull request now links
+to the release notes and a comparison of the old and new versions when
+available.
+
+<!-- truncate -->
+
 One thing that bothered me when reviewing dependency updates
 on Flathub was having to go looking for the changelog. Can we just
 update the dependency or do we need to adjust our code to work with
 the new version?
 
-So we've changed the pull requests [Flatpak External Data Checker][checker]
-opens on Flathub. You can now find the release notes and a link to
-compare the two versions right in the pull request, whenever they're
-available.
-
-<!-- truncate -->
-
-This is especially handy if you get a pull request like
+Those links come in handy for a pull request like
 [PR #1141][telegram] for Telegram Desktop. Apart from Telegram Desktop
 itself, it also updates the patches Telegram applies to Qt. You won't
 find much about those in the [release notes for Telegram Desktop
@@ -114,7 +114,6 @@ or any of its dependencies by hand, [add `x-checker-data`][setup] to
 those sources. The next time Flathub finds a new release, you'll get
 a pull request to review.
 
-[checker]: https://github.com/flathub-infra/flatpak-external-data-checker
 [setup]: https://github.com/flathub-infra/flatpak-external-data-checker#changes-to-flatpak-manifests
 [github]: https://github.com/flathub-infra/flatpak-external-data-checker#github-releases-checker
 [forgejo]: https://github.com/flathub-infra/flatpak-external-data-checker#forgejo-releases-checker
