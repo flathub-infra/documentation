@@ -5,17 +5,19 @@ authors:
   - razze
 ---
 
-We've changed how [Flatpak External Data Checker](https://github.com/flathub-infra/flatpak-external-data-checker)
-reports updates on Flathub. For each source, the pull request now links
-to the release notes and a comparison of the old and new versions when
-available.
+You can now review dependency updates on Flathub without having to
+hunt down the changelog yourself.
+
+We've updated [Flatpak External Data Checker](https://github.com/flathub-infra/flatpak-external-data-checker),
+the tool that opens pull requests for new versions of your app and its
+dependencies. Those pull requests now link to release notes and upstream
+changes whenever they're available.
 
 <!-- truncate -->
 
-One thing that bothered me when reviewing dependency updates
-on Flathub was having to go looking for the changelog. Can we just
-update the dependency or do we need to adjust our code to work with
-the new version?
+When I went looking for a changelog, I usually wanted to know one
+thing. Can we just update the dependency or do we need to adjust our
+code to work with the new version?
 
 Those links come in handy for a pull request like
 [PR #1141][telegram] for Telegram Desktop. Apart from Telegram Desktop
@@ -71,8 +73,9 @@ update-group: app-binaries
 That way, the checker waits until it finds version 2.0 for both
 architectures. It can still update unrelated dependencies in the meantime.
 
-If you want to check your changes before pushing them to Flathub,
-you can now [run the checker offline][lint]:
+## Check your updates before pushing
+
+You can now [check your manifest offline][lint]:
 
 ```sh
 flatpak-external-data-checker --lint org.example.App.yml
