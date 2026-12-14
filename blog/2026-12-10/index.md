@@ -4,6 +4,13 @@ title: Translating your app's Flathub page
 authors: [razze]
 ---
 
+You can now translate app listings in your browser on our new
+[App Translations](https://flathub.org/en/app-translations) page.
+For apps that keep their metainfo file in the Flathub packaging repository,
+our bot sends the translations to the maintainers as a pull request.
+
+<!-- truncate -->
+
 When I was setting up a new laptop for my mother-in-law, I noticed she
 was hesitant to install an app. The description in the app store was in
 a language she wasn't comfortable reading.
@@ -12,16 +19,12 @@ I suspect the app itself was available in her language. But a translated
 menu doesn't do you much good if you're still trying to decide whether
 to install the app in the first place.
 
-<!-- truncate -->
-
 So how can we make it easier to translate app descriptions on Flathub?
-For a start, it helps if translators
-don't have to know what an AppStream metainfo file is.
+For a start, it helps if translators don't have to know what an AppStream
+metainfo file is.
 
-You can now translate app listings in your browser on our new
-[App Translations](https://flathub.org/en/app-translations) page. To test
-it, I picked OpenTTD and translated its listing into German, including
-the caption under this screenshot:
+To test the new tool, I picked OpenTTD and translated its listing into
+German, including the caption under this screenshot:
 
 ![OpenTTD's Flathub page shows a busy railway station with the caption "Build efficient railway networks to move passengers and cargo".](openttd-railway.webp)
 
