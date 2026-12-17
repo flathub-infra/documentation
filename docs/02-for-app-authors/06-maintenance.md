@@ -466,6 +466,25 @@ diff and any moderator rationale on the pull request.
 Approval from a GitHub code review does not approve permissions.
 Flathub moderators make permission decisions through Flathub.
 
+## App translation pull requests
+
+Contributors use [App Translations](https://flathub.org/app-translations)
+to translate the AppStream metadata for your application's Flathub
+listing. These translations do not affect the application's user
+interface.
+
+Flathub opens a pull request with the translations. Contributors may
+edit the translations while the pull request is open. Review the latest
+changes before merging.
+
+* Merge the pull request to include the translations in the next build.
+* Close the pull request without merging to decline the submission.
+  Flathub will not automatically resubmit it, but may open a new pull
+  request for future contributions.
+
+To stop receiving translation pull requests, see
+[Opting out of app translations](#opting-out-of-app-translations).
+
 ## Official builds
 
 An _official_ build will be started on every merge or push to the
@@ -612,6 +631,26 @@ turn this off, add:
 
 The build logs are then not sent to the language model. The setting is
 read from the commit being built, so it applies per branch.
+
+### Opting out of app translations
+
+App translations are enabled by default. To disable them for the entire
+build recipe, including bundled extensions, add:
+
+```json title="flathub.json"
+{
+  "metainfo-translations": false
+}
+```
+
+Flathub removes the application and its bundled extensions from the
+translation queue. It stops accepting edits and opening translation
+pull requests. Existing pull requests remain open without further
+updates.
+
+Flathub keeps pending translations. To re-enable contributions, remove
+the `metainfo-translations` key. This does not automatically publish
+pending translations.
 
 ## End of life
 
