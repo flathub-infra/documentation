@@ -667,6 +667,25 @@ Criteria: This exception is never granted.
 The `Exec` key is missing in the desktop file supplied. Desktop files
 must have an `Exec` key.
 
+### desktop-file-exec-not-found
+
+Criteria: This exception is never granted.
+
+The command in the `Exec` key of the desktop file was not found as an
+executable file in `/app`.
+
+Flatpak runs the first word of the `Exec` value inside the sandbox. A
+bare name is looked up in the directories of `PATH` that are under
+`/app`, which is `/app/bin` unless the app sets `PATH` with
+`--env=PATH=...`. A path must point to an executable file under `/app`.
+Symlinks are followed.
+
+Commands from the runtime, such as `env`, `sh` or `gapplication`, are not
+accepted, either as bare names or as paths like `/usr/bin/env`. Point
+`Exec` at the app's binary in `/app/bin`. Set environment variables with
+`--env=VAR=value` in `finish-args`, or use a wrapper script installed to
+`/app/bin`.
+
 ### desktop-file-failed-validation
 
 Criteria: This exception is never granted.
